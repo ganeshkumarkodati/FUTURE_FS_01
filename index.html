@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-24">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GANESH | Cloud Engineer & CSE Student</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-200 overflow-x-hidden">
+
+    <div id="cursor-glow" class="hidden md:block"></div>
+    
+    <div class="bg-grid"></div>
+
+    <div id="admin-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden p-6">
+        <div class="modal-overlay absolute inset-0" id="close-admin-overlay"></div>
+        <div class="relative bg-slate-900 border border-cyan-500/30 w-full max-w-md p-8 rounded-lg shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold mono text-cyan-400">// ADMIN_ACCESS</h3>
+                <button id="close-modal-x" class="text-slate-500 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs mono text-slate-500 mb-1">USER_ID</label>
+                    <input type="text" id="admin-user" class="w-full bg-slate-950 border border-slate-800 p-3 rounded mono text-sm focus:border-cyan-500 outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs mono text-slate-500 mb-1">ACCESS_KEY</label>
+                    <input type="password" id="admin-pass" class="w-full bg-slate-950 border border-slate-800 p-3 rounded mono text-sm focus:border-cyan-500 outline-none text-white">
+                </div>
+                <button id="submit-admin-login" class="w-full py-3 bg-cyan-500 text-slate-950 font-bold hover:bg-cyan-400 transition uppercase tracking-widest mono text-sm">
+                    Authenticate
+                </button>
+            </div>
+            <p id="login-error" class="text-red-500 text-xs mt-4 mono hidden text-center">INVALID_CREDENTIALS</p>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="fixed inset-0 z-[90] bg-slate-950 hidden overflow-y-auto pt-24 px-6 pb-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-slate-800 pb-8 gap-4">
+                <div>
+                    <h2 class="text-sm mono text-cyan-400 uppercase tracking-[0.3em]">System Admin</h2>
+                    <h3 class="text-4xl font-bold">Inbox: Incoming Signals</h3>
+                </div>
+                <div class="flex gap-4">
+                    <button id="logout-admin" class="px-6 py-2 border border-red-500/50 text-red-400 hover:bg-red-500/10 transition mono text-xs uppercase">
+                        Terminate Session
+                    </button>
+                </div>
+            </div>
+
+            <div id="messages-container" class="grid gap-6">
+                <div class="mono text-slate-500 text-center py-20 animate-pulse">Scanning database...</div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 nav-glass">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold tracking-tighter mono flex items-center">
+                <span class="text-cyan-400">&lt;</span> GANESH <span class="text-cyan-400">/&gt;</span>
+            </a>
+            <div class="hidden md:flex space-x-10 text-sm font-medium uppercase tracking-widest items-center">
+                <a href="#home" class="hover:text-cyan-400 transition">Home</a>
+                <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                <a href="#skills" class="hover:text-cyan-400 transition">Stack</a>
+                <a href="#contact" class="px-5 py-2 border border-cyan-500/50 text-cyan-400 rounded-sm hover:bg-cyan-500/10 transition">Connect</a>
+                <button id="open-admin" class="text-slate-500 hover:text-cyan-400 transition ml-4" title="Admin Login">
+                    <i class="fas fa-lock"></i>
+                </button>
+            </div>
+            <button class="md:hidden text-cyan-400" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-slate-950 flex flex-col items-center justify-center gap-8 hidden">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-3xl text-cyan-400"><i class="fas fa-times"></i></button>
+        <a href="#home" class="mobile-nav-link text-2xl font-bold mono">HOME</a>
+        <a href="#about" class="mobile-nav-link text-2xl font-bold mono">ABOUT</a>
+        <a href="#skills" class="mobile-nav-link text-2xl font-bold mono">STACK</a>
+        <a href="#contact" class="mobile-nav-link text-2xl font-bold mono">CONTACT</a>
+        <button id="mobile-admin-open" class="mt-8 text-slate-500 mono text-sm border border-slate-800 px-6 py-2 uppercase tracking-widest">System Login</button>
+    </div>
+
+    <section id="home" class="min-h-screen flex items-center pt-32 pb-16 px-6 relative">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center w-full">
+            <div class="reveal active">
+                <p class="mono text-cyan-400 mb-4 tracking-tighter">// SYSTEM READY: INITIATING PORTFOLIO</p>
+                
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
+                    GANESH KUMAR KODATI<span class="text-cyan-400">.</span>
+                </h1>
+                
+                <p class="text-xl text-slate-400 max-w-lg mb-10 leading-relaxed border-l-2 border-slate-800 pl-6">
+                    B.Tech Student at <span class="text-white">Sri Vasavi Engineering College</span>. 
+                    Specializing in Cloud Architecture and Logic-driven Software Development.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <a href="#contact" class="px-10 py-4 bg-cyan-500 text-slate-950 font-bold hover:bg-cyan-400 transition transform hover:-translate-y-1 shadow-[0_0_20px_rgba(34,211,238,0.4)]">
+                        EXECUTE CONTACT
+                    </a>
+                </div>
+            </div>
+            <div class="relative hidden lg:block reveal active">
+                <div class="w-[400px] h-[400px] relative mx-auto">
+                    <div class="absolute inset-0 border-2 border-cyan-500/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                    <div class="absolute inset-10 border border-dashed border-cyan-500/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-80 h-80 bg-slate-900 rounded-3xl overflow-hidden border border-cyan-500/40 shadow-[0_0_50px_rgba(34,211,238,0.15)] relative group">
+                            <div class="scan-line"></div>
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.-U69yYwREL5S-fU6JB8qdQHaH0?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Profile" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-sm mono text-cyan-400 mb-2 uppercase tracking-[0.3em] reveal active">02. Root Directory</h2>
+            <h3 class="text-4xl font-bold mb-8 reveal active">Personal Journey</h3>
+            <div class="grid lg:grid-cols-2 gap-12">
+                
+                <div class="reveal active space-y-6">
+                    <div class="tech-card p-6 rounded-lg border-l-4 border-l-cyan-500">
+                        <p class="text-slate-300 text-lg leading-relaxed">
+                            Currently pursuing B.Tech in <span class="text-white font-bold">Computer Science &amp; Engineering</span>, my academic path is defined by technical excellence and problem-solving.
+                        </p>
+                    </div>
+                    <div class="tech-card p-6 rounded-lg border-l-4 border-l-indigo-500">
+                        <p class="text-slate-300 text-lg leading-relaxed">
+                            With an <span class="text-cyan-400 font-bold">AWS Cloud Practitioner</span> certification, I’ve established a robust foundation in cloud paradigms, focusing on scalable deployment models.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 reveal active">
+                    <div class="tech-card p-6 rounded-lg"><p class="mono text-xs text-cyan-400 mb-1">/EDUCATION</p><h4 class="font-bold">Vasavi College</h4></div>
+                    <div class="tech-card p-6 rounded-lg"><p class="mono text-xs text-cyan-400 mb-1">/CERTIFIED</p><h4 class="font-bold">AWS Cloud</h4></div>
+                    <div class="tech-card p-6 rounded-lg"><p class="mono text-xs text-cyan-400 mb-1">/CORE_LANG</p><h4 class="font-bold">C Language</h4></div>
+                    <div class="tech-card p-6 rounded-lg"><p class="mono text-xs text-cyan-400 mb-1">/STATUS</p><h4 class="font-bold text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]">Open to Work</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 bg-slate-900/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 reveal active">
+                <h2 class="text-sm mono text-cyan-400 mb-2 uppercase tracking-[0.3em]">03. Tech Stack</h2>
+                <h3 class="text-4xl font-bold">System Capabilities</h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="tech-card p-10 rounded-xl reveal active">
+                    <div class="h-1 w-20 bg-cyan-500 mb-8 shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
+                    <i class="fab fa-aws text-6xl text-slate-700 mb-6 transition-colors duration-300 hover:text-cyan-400"></i>
+                    <h4 class="text-2xl font-bold mb-4">Cloud Services</h4>
+                    <ul class="space-y-4 mono text-sm text-slate-400"><li>&gt;&gt; EC2 Deployment</li><li>&gt;&gt; S3 Storage</li><li>&gt;&gt; Security &amp; IAM</li></ul>
+                </div>
+                <div class="tech-card p-10 rounded-xl reveal active">
+                    <div class="h-1 w-20 bg-indigo-500 mb-8 shadow-[0_0_10px_rgba(99,102,241,0.8)]"></div>
+                    <i class="fas fa-microchip text-6xl text-slate-700 mb-6 transition-colors duration-300 hover:text-indigo-400"></i>
+                    <h4 class="text-2xl font-bold mb-4">Programming</h4>
+                    <ul class="space-y-4 mono text-sm text-slate-400"><li>&gt;&gt; C Core Concepts</li><li>&gt;&gt; Java Programming</li><li>&gt;&gt; Data Structures</li></ul>
+                </div>
+                <div class="tech-card p-10 rounded-xl reveal active">
+                    <div class="h-1 w-20 bg-white mb-8 shadow-[0_0_10px_rgba(255,255,255,0.8)]"></div>
+                    <i class="fas fa-satellite-dish text-6xl text-slate-700 mb-6 transition-colors duration-300 hover:text-white"></i>
+                    <h4 class="text-2xl font-bold mb-4">Future Focus</h4>
+                    <ul class="space-y-4 mono text-sm text-slate-400"><li>&gt;&gt; Full-Stack JS</li><li>&gt;&gt; DevSecOps</li><li>&gt;&gt; Cloud Native</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6">
+        <div class="max-w-3xl mx-auto text-center reveal active">
+            <h2 class="text-sm mono text-cyan-400 mb-2 uppercase tracking-[0.3em]">04. Signal Transmit</h2>
+            <h3 class="text-5xl font-bold mb-8">Establish Connection</h3>
+            <form id="contact-form" class="space-y-4 text-left bg-slate-900/40 p-8 border border-slate-800 rounded-lg tech-card">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <input type="text" id="form-name" placeholder="ID: NAME" required class="bg-slate-950 border border-slate-800 p-4 rounded-sm focus:border-cyan-500 outline-none text-white mono text-sm w-full transition">
+                    <input type="email" id="form-email" placeholder="ID: EMAIL" required class="bg-slate-950 border border-slate-800 p-4 rounded-sm focus:border-cyan-500 outline-none text-white mono text-sm w-full transition">
+                </div>
+                <textarea id="form-message" placeholder="ID: MESSAGE_CONTENT" rows="5" required class="bg-slate-950 border border-slate-800 p-4 rounded-sm focus:border-cyan-500 outline-none text-white mono text-sm w-full transition"></textarea>
+                <button type="submit" id="submit-btn" class="w-full py-5 border-2 border-cyan-500 text-cyan-400 font-bold hover:bg-cyan-500 hover:text-slate-950 hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] transition-all uppercase tracking-widest mono">
+                    Transmit Data
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-slate-900 text-center relative z-50">
+        <p class="mono text-xs text-slate-600 mb-4">SYSTEM VERSION 2.1.4 // © 2026 GANESH</p>
+        <button id="footer-admin-trigger" class="text-[10px] mono text-slate-800 hover:text-cyan-900 transition uppercase tracking-[0.5em]">Admin Terminal</button>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
